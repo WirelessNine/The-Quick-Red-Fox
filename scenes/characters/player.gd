@@ -2,11 +2,13 @@ class_name Player2D
 extends CharacterBody2D
 
 const SPEED: float = 120.0
+const ROLL_SPEED: float = 250.0
 const JUMP_FORCE: float = -300.0
 const GRAVITY: float = 900.0
 const FALL_GRAVITY: float = 1300.0
 
 var look_dir: float = 1.0
+var is_rolling: bool = false
 
 @onready var sprite: AnimatedSprite2D = %Sprite
 
@@ -23,7 +25,16 @@ func _handle_motion(delta: float) -> void:
 	var is_jumping: bool = Input.is_action_pressed(&"jump")
 	var axis_vector: float = Input.get_axis(&"left", &"right")
 
-	velocity.x = axis_vector * SPEED
+	if Input.is_action_just_pressed(&"roll") and not velocity.x == 0.0:
+		is_rolling = true
+
+	if (
+		velocity.x == 0.0
+		or (Input.is_action_just_released(&"left") or Input.is_action_just_released(&"right"))
+	):
+		is_rolling = false
+
+	velocity.x = axis_vector * (SPEED if not is_rolling else ROLL_SPEED)
 
 	if is_on_floor() and is_jumping:
 		velocity.y = JUMP_FORCE
@@ -42,7 +53,10 @@ func _handle_animation() -> void:
 
 	sprite.flip_h = look_dir < 0.0
 
-	if is_on_floor():
-		sprite.play(&"idle" if velocity == Vector2.ZERO else &"run")
+	if is_rolling:
+		sprite.play(&"roll")
 	else:
-		sprite.play(&"jump" if velocity.y < 0 else &"fall")
+		if is_on_floor():
+			sprite.play(&"idle" if velocity == Vector2.ZERO else &"run")
+		else:
+			sprite.play(&"jump" if velocity.y < 0 else &"fall")

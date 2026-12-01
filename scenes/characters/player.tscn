@@ -27,6 +27,22 @@ region = Rect2(99, 0, 33, 32)
 atlas = ExtResource("1_rp718")
 region = Rect2(0, 160, 33, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_k4v7y"]
+atlas = ExtResource("1_rp718")
+region = Rect2(0, 288, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xrqxk"]
+atlas = ExtResource("1_rp718")
+region = Rect2(33, 288, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g66nw"]
+atlas = ExtResource("1_rp718")
+region = Rect2(66, 288, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rpnd8"]
+atlas = ExtResource("1_rp718")
+region = Rect2(99, 288, 33, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_eojnx"]
 atlas = ExtResource("1_rp718")
 region = Rect2(0, 32, 33, 32)
@@ -88,6 +104,23 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_k4v7y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xrqxk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g66nw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rpnd8")
+}],
+"loop": 1,
+"name": &"roll",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_eojnx")
 }, {
 "duration": 1.0,
@@ -121,8 +154,8 @@ metadata/_custom_type_script = "uid://bpio6gsm65ux3"
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1783119637]
 unique_name_in_owner = true
 sprite_frames = SubResource("SpriteFrames_k4v7y")
-animation = &"idle"
-frame_progress = 0.8341595
+animation = &"roll"
+frame_progress = 0.54992175
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=1413444537]
 position = Vector2(0, 8)
