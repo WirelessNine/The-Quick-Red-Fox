@@ -30,6 +30,7 @@
 			"uuid": "f129b0b6-40ba-4d8c-a119-054db6458cc4",
 			"title": "Done",
 			"tasks": [
+				"ebc93ad5-a586-4ff3-b141-b12359aef5ff",
 				"9199431b-bd0e-40fa-82c0-b2a05044a5a3",
 				"7f13d845-be79-4581-b5e4-f5e06a149d0c",
 				"e3bdd29e-bcd1-4d8a-afc1-36414062ff2f"
@@ -110,6 +111,13 @@
 		{
 			"uuid": "4fba187b-4027-4d0b-b8fd-b8d2a66cb069",
 			"title": "Add more levels",
+			"description": "",
+			"category": "393b8a65-e095-46b5-befe-84e690aedd74",
+			"steps": []
+		},
+		{
+			"uuid": "ebc93ad5-a586-4ff3-b141-b12359aef5ff",
+			"title": "Improve camera",
 			"description": "",
 			"category": "393b8a65-e095-46b5-befe-84e690aedd74",
 			"steps": []

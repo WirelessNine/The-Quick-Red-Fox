@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://btmby3aktwyak"]
+
+[ext_resource type="Script" uid="uid://dfbnn7lqvmavj" path="res://scenes/components/follow_camera.gd" id="1_wdqcb"]
+
+[node name="FollowCamera" type="Camera2D" unique_id=26373319]
+zoom = Vector2(1.5, 1.5)
+process_callback = 0
+position_smoothing_enabled = true
+position_smoothing_speed = 20.0
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.03
+drag_top_margin = 0.03
+drag_right_margin = 0.03
+drag_bottom_margin = 0.03
+editor_draw_drag_margin = true
+script = ExtResource("1_wdqcb")

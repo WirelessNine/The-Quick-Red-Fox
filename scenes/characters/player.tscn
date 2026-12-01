@@ -113,8 +113,10 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_wocps"]
 radius = 8.0
 
-[node name="Player" type="CharacterBody2D" unique_id=746039736]
+[node name="Player" type="CharacterBody2D" unique_id=1592954117]
+collision_layer = 2
 script = ExtResource("1_yewv4")
+metadata/_custom_type_script = "uid://bpio6gsm65ux3"
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1783119637]
 unique_name_in_owner = true
