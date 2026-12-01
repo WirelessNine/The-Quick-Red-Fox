@@ -155,8 +155,16 @@ metadata/_custom_type_script = "uid://bpio6gsm65ux3"
 unique_name_in_owner = true
 sprite_frames = SubResource("SpriteFrames_k4v7y")
 animation = &"roll"
-frame_progress = 0.54992175
+frame_progress = 0.12919553
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=1413444537]
 position = Vector2(0, 8)
 shape = SubResource("CircleShape2D_wocps")
+
+[node name="CoyoteTimer" type="Timer" parent="." unique_id=359931238]
+unique_name_in_owner = true
+process_callback = 0
+wait_time = 0.12
+one_shot = true
+
+[connection signal="timeout" from="CoyoteTimer" to="." method="_on_coyote_timer_timeout"]

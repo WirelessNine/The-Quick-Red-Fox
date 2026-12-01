@@ -29,6 +29,7 @@
 			"uuid": "f129b0b6-40ba-4d8c-a119-054db6458cc4",
 			"title": "Done",
 			"tasks": [
+				"d283e203-39f9-4b48-8974-6f124994370b",
 				"68d94a6e-26fe-4949-8612-622cafb771a9",
 				"e8106353-0d5d-40f0-a06b-db0ce422f82a",
 				"ebc93ad5-a586-4ff3-b141-b12359aef5ff",
@@ -126,6 +127,13 @@
 		{
 			"uuid": "e8106353-0d5d-40f0-a06b-db0ce422f82a",
 			"title": "Improve movement",
+			"description": "",
+			"category": "393b8a65-e095-46b5-befe-84e690aedd74",
+			"steps": []
+		},
+		{
+			"uuid": "d283e203-39f9-4b48-8974-6f124994370b",
+			"title": "Add coyote time",
 			"description": "",
 			"category": "393b8a65-e095-46b5-befe-84e690aedd74",
 			"steps": []

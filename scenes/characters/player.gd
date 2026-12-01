@@ -8,9 +8,12 @@ const GRAVITY: float = 900.0
 const FALL_GRAVITY: float = 1300.0
 
 var look_dir: float = 1.0
+var has_jumped: bool = false
+var can_jump: bool = false
 var is_rolling: bool = false
 
 @onready var sprite: AnimatedSprite2D = %Sprite
+@onready var coyote_timer: Timer = %CoyoteTimer
 
 
 func _physics_process(delta: float) -> void:
@@ -21,6 +24,15 @@ func _physics_process(delta: float) -> void:
 func _handle_motion(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += (GRAVITY if velocity.y < 0.0 else FALL_GRAVITY) * delta
+
+		if coyote_timer.is_stopped() and not has_jumped:
+			coyote_timer.start()
+	else:
+		if not coyote_timer.is_stopped():
+			coyote_timer.stop()
+
+		can_jump = true
+		has_jumped = false
 
 	var is_jumping: bool = Input.is_action_pressed(&"jump")
 	var axis_vector: float = Input.get_axis(&"left", &"right")
@@ -36,8 +48,13 @@ func _handle_motion(delta: float) -> void:
 
 	velocity.x = axis_vector * (SPEED if not is_rolling else ROLL_SPEED)
 
-	if is_on_floor() and is_jumping:
+	if can_jump and is_jumping:
 		velocity.y = JUMP_FORCE
+
+		has_jumped = true
+		can_jump = false
+
+		coyote_timer.start()
 
 	if Input.is_action_just_released(&"jump") and velocity.y < 0.0:
 		velocity.y *= 0.5
@@ -60,3 +77,7 @@ func _handle_animation() -> void:
 			sprite.play(&"idle" if velocity == Vector2.ZERO else &"run")
 		else:
 			sprite.play(&"jump" if velocity.y < 0 else &"fall")
+
+
+func _on_coyote_timer_timeout() -> void:
+	can_jump = false
