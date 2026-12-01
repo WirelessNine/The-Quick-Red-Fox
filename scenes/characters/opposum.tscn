@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://30y2skene0n6"]
+
+[ext_resource type="Script" uid="uid://bryj02wnhsjmg" path="res://scenes/characters/opposum.gd" id="1_3tmoe"]
+[ext_resource type="Texture2D" uid="uid://lc8f1w576mfj" path="res://assets/spritesheets/characters/opposum.png" id="1_yvy4i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3tmoe"]
+atlas = ExtResource("1_yvy4i")
+region = Rect2(0, 0, 36, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3455"]
+atlas = ExtResource("1_yvy4i")
+region = Rect2(36, 0, 36, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1dyh"]
+atlas = ExtResource("1_yvy4i")
+region = Rect2(72, 0, 36, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2vici"]
+atlas = ExtResource("1_yvy4i")
+region = Rect2(108, 0, 36, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_254hl"]
+atlas = ExtResource("1_yvy4i")
+region = Rect2(144, 0, 36, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_46crb"]
+atlas = ExtResource("1_yvy4i")
+region = Rect2(180, 0, 36, 28)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hcf6v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3tmoe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b3455")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1dyh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2vici")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_254hl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_46crb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yvy4i"]
+
+[node name="Opposum" type="CharacterBody2D" unique_id=1456069828]
+collision_layer = 4
+script = ExtResource("1_3tmoe")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1695886889]
+unique_name_in_owner = true
+sprite_frames = SubResource("SpriteFrames_hcf6v")
+autoplay = "default"
+frame_progress = 0.49218822
+
+[node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=1026139085]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_yvy4i")
+
+[node name="LeftRay" type="RayCast2D" parent="." unique_id=2027664796]
+unique_name_in_owner = true
+position = Vector2(0, 4)
+target_position = Vector2(-18, 0)
+
+[node name="RightRay" type="RayCast2D" parent="." unique_id=735322960]
+unique_name_in_owner = true
+position = Vector2(0, 4)
+target_position = Vector2(18, 0)

@@ -155,7 +155,7 @@ metadata/_custom_type_script = "uid://bpio6gsm65ux3"
 unique_name_in_owner = true
 sprite_frames = SubResource("SpriteFrames_k4v7y")
 animation = &"roll"
-frame_progress = 0.12919553
+frame_progress = 0.25801694
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=1413444537]
 position = Vector2(0, 8)
