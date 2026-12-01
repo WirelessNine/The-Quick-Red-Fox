@@ -7,7 +7,6 @@ zoom = Vector2(1.5, 1.5)
 process_callback = 0
 position_smoothing_enabled = true
 position_smoothing_speed = 20.0
-drag_horizontal_enabled = true
 drag_vertical_enabled = true
 drag_left_margin = 0.03
 drag_top_margin = 0.03
