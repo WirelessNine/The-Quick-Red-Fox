@@ -24,6 +24,9 @@ func _handle_motion() -> void:
 	if is_on_floor() and is_jumping:
 		velocity.y = JUMP_FORCE
 
+	if Input.is_action_just_released(&"jump"):
+		velocity.y *= 0.4
+
 	move_and_slide()
 
 
