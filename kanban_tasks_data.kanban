@@ -10,7 +10,18 @@
 		{
 			"uuid": "5a72984b-2735-4d4a-8972-a0cdffddcc67",
 			"title": "Todo",
-			"tasks": []
+			"tasks": [
+				"9199431b-bd0e-40fa-82c0-b2a05044a5a3",
+				"68d94a6e-26fe-4949-8612-622cafb771a9",
+				"5a37d1d0-5a26-4cb7-bee6-b8841e3a7a3d",
+				"1691e74b-78a4-4654-97cf-867a11d0424c",
+				"c30351c0-7fd8-402b-97c2-cbea2df3a593",
+				"761e67f8-64e4-4592-92db-63e726ad0595",
+				"eab281b8-5405-429c-9b31-8d7fd9e83158",
+				"7f13d845-be79-4581-b5e4-f5e06a149d0c",
+				"83fcde1e-9852-42aa-a73c-9b6766fbef60",
+				"4fba187b-4027-4d0b-b8fd-b8d2a66cb069"
+			]
 		},
 		{
 			"uuid": "3323c946-ed2c-4ee9-9ba1-37dc4040de3e",
@@ -20,10 +31,90 @@
 		{
 			"uuid": "f129b0b6-40ba-4d8c-a119-054db6458cc4",
 			"title": "Done",
-			"tasks": []
+			"tasks": [
+				"e3bdd29e-bcd1-4d8a-afc1-36414062ff2f"
+			]
 		}
 	],
-	"tasks": [],
+	"tasks": [
+		{
+			"uuid": "e3bdd29e-bcd1-4d8a-afc1-36414062ff2f",
+			"title": "Add the TileMapLayer",
+			"description": "",
+			"category": "393b8a65-e095-46b5-befe-84e690aedd74",
+			"steps": []
+		},
+		{
+			"uuid": "9199431b-bd0e-40fa-82c0-b2a05044a5a3",
+			"title": "Add variable jump height",
+			"description": "",
+			"category": "393b8a65-e095-46b5-befe-84e690aedd74",
+			"steps": []
+		},
+		{
+			"uuid": "68d94a6e-26fe-4949-8612-622cafb771a9",
+			"title": "Add dashing",
+			"description": "",
+			"category": "393b8a65-e095-46b5-befe-84e690aedd74",
+			"steps": []
+		},
+		{
+			"uuid": "5a37d1d0-5a26-4cb7-bee6-b8841e3a7a3d",
+			"title": "Add climbing",
+			"description": "",
+			"category": "393b8a65-e095-46b5-befe-84e690aedd74",
+			"steps": []
+		},
+		{
+			"uuid": "1691e74b-78a4-4654-97cf-867a11d0424c",
+			"title": "Add opposum enemy",
+			"description": "",
+			"category": "393b8a65-e095-46b5-befe-84e690aedd74",
+			"steps": []
+		},
+		{
+			"uuid": "c30351c0-7fd8-402b-97c2-cbea2df3a593",
+			"title": "Add frog enemy",
+			"description": "",
+			"category": "393b8a65-e095-46b5-befe-84e690aedd74",
+			"steps": []
+		},
+		{
+			"uuid": "761e67f8-64e4-4592-92db-63e726ad0595",
+			"title": "Add eagle enemy",
+			"description": "",
+			"category": "393b8a65-e095-46b5-befe-84e690aedd74",
+			"steps": []
+		},
+		{
+			"uuid": "eab281b8-5405-429c-9b31-8d7fd9e83158",
+			"title": "Add collectables",
+			"description": "",
+			"category": "393b8a65-e095-46b5-befe-84e690aedd74",
+			"steps": []
+		},
+		{
+			"uuid": "7f13d845-be79-4581-b5e4-f5e06a149d0c",
+			"title": "Add parallax background",
+			"description": "",
+			"category": "393b8a65-e095-46b5-befe-84e690aedd74",
+			"steps": []
+		},
+		{
+			"uuid": "83fcde1e-9852-42aa-a73c-9b6766fbef60",
+			"title": "Add player death",
+			"description": "",
+			"category": "393b8a65-e095-46b5-befe-84e690aedd74",
+			"steps": []
+		},
+		{
+			"uuid": "4fba187b-4027-4d0b-b8fd-b8d2a66cb069",
+			"title": "Add more levels",
+			"description": "",
+			"category": "393b8a65-e095-46b5-befe-84e690aedd74",
+			"steps": []
+		}
+	],
 	"layout": {
 		"columns": [
 			[
