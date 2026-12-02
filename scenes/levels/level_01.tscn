@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://ddcsajgty2ar6" path="res://scenes/items/cherry.tscn" id="9_kfebt"]
 [ext_resource type="PackedScene" uid="uid://c7mfqxre3y0be" path="res://scenes/items/gem.tscn" id="10_r72dd"]
 [ext_resource type="PackedScene" uid="uid://dneb68jek0do7" path="res://scenes/ui/interface_layer.tscn" id="11_ijn0p"]
+[ext_resource type="PackedScene" uid="uid://dxhsjg6dm0fgl" path="res://scenes/characters/frog.tscn" id="12_jmes4"]
 
 [node name="Level01" type="Node2D" unique_id=1814380583 node_paths=PackedStringArray("camera", "player")]
 script = ExtResource("1_t0hvh")
@@ -45,6 +46,9 @@ player = NodePath("../Player")
 
 [node name="Opposum" parent="." unique_id=1456069828 instance=ExtResource("4_r72dd")]
 position = Vector2(253, 110)
+
+[node name="Frog" parent="." unique_id=789907958 instance=ExtResource("12_jmes4")]
+position = Vector2(91, 117)
 
 [node name="Player" parent="." unique_id=746039736 instance=ExtResource("5_ijn0p")]
 position = Vector2(46, 112)

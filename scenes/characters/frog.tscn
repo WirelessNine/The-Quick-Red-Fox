@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://dxhsjg6dm0fgl"]
+
+[ext_resource type="Script" uid="uid://b1xf67yahieia" path="res://scenes/characters/frog.gd" id="1_btdew"]
+[ext_resource type="Texture2D" uid="uid://ttidd7gip07d" path="res://assets/spritesheets/characters/frog_jump.png" id="1_sqsj8"]
+[ext_resource type="Texture2D" uid="uid://8hslox38bya3" path="res://assets/spritesheets/characters/frog_idle.png" id="2_btdew"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pegc7"]
+atlas = ExtResource("1_sqsj8")
+region = Rect2(70, 0, 35, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31ii0"]
+atlas = ExtResource("2_btdew")
+region = Rect2(0, 0, 35, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6eqft"]
+atlas = ExtResource("2_btdew")
+region = Rect2(35, 0, 35, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vfo0c"]
+atlas = ExtResource("2_btdew")
+region = Rect2(70, 0, 35, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_voyip"]
+atlas = ExtResource("2_btdew")
+region = Rect2(105, 0, 35, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mnfgn"]
+atlas = ExtResource("1_sqsj8")
+region = Rect2(35, 0, 35, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qfyod"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pegc7")
+}],
+"loop": 2,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 16.0,
+"texture": SubResource("AtlasTexture_31ii0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6eqft")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vfo0c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_voyip")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mnfgn")
+}],
+"loop": 2,
+"name": &"jump",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oe4d3"]
+radius = 9.0
+
+[node name="Frog" type="CharacterBody2D" unique_id=789907958]
+collision_layer = 4
+script = ExtResource("1_btdew")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=587482772]
+unique_name_in_owner = true
+sprite_frames = SubResource("SpriteFrames_qfyod")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.8629576
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1352007151]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_oe4d3")
+
+[node name="JumpTimer" type="Timer" parent="." unique_id=1310088118]
+unique_name_in_owner = true
+process_callback = 0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="JumpTimer" to="." method="_on_jump_timer_timeout"]

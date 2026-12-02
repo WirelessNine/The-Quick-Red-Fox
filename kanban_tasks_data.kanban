@@ -11,8 +11,6 @@
 			"uuid": "5a72984b-2735-4d4a-8972-a0cdffddcc67",
 			"title": "Todo",
 			"tasks": [
-				"5a37d1d0-5a26-4cb7-bee6-b8841e3a7a3d",
-				"c30351c0-7fd8-402b-97c2-cbea2df3a593",
 				"761e67f8-64e4-4592-92db-63e726ad0595",
 				"4fba187b-4027-4d0b-b8fd-b8d2a66cb069",
 				"9acbf319-d96b-4c49-9195-c39c81d9f923"
@@ -27,6 +25,7 @@
 			"uuid": "f129b0b6-40ba-4d8c-a119-054db6458cc4",
 			"title": "Done",
 			"tasks": [
+				"c30351c0-7fd8-402b-97c2-cbea2df3a593",
 				"eab281b8-5405-429c-9b31-8d7fd9e83158",
 				"7836acfb-6d51-4d6b-85e1-a58d6bdd5cc1",
 				"d5905d42-d853-4d60-a155-b1c808a3f764",
@@ -59,13 +58,6 @@
 		{
 			"uuid": "68d94a6e-26fe-4949-8612-622cafb771a9",
 			"title": "Add rolling",
-			"description": "",
-			"category": "393b8a65-e095-46b5-befe-84e690aedd74",
-			"steps": []
-		},
-		{
-			"uuid": "5a37d1d0-5a26-4cb7-bee6-b8841e3a7a3d",
-			"title": "Add climbing",
 			"description": "",
 			"category": "393b8a65-e095-46b5-befe-84e690aedd74",
 			"steps": []
