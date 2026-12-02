@@ -76,6 +76,8 @@ func _handle_motion(delta: float) -> void:
 
 		coyote_timer.start()
 
+		animation_player.play(&"squash")
+
 	if Input.is_action_just_released(&"jump") and velocity.y < 0.0:
 		velocity.y *= 0.5
 

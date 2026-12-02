@@ -29,6 +29,7 @@
 			"uuid": "f129b0b6-40ba-4d8c-a119-054db6458cc4",
 			"title": "Done",
 			"tasks": [
+				"7836acfb-6d51-4d6b-85e1-a58d6bdd5cc1",
 				"d5905d42-d853-4d60-a155-b1c808a3f764",
 				"1691e74b-78a4-4654-97cf-867a11d0424c",
 				"d283e203-39f9-4b48-8974-6f124994370b",
@@ -150,6 +151,13 @@
 		{
 			"uuid": "d5905d42-d853-4d60-a155-b1c808a3f764",
 			"title": "Add player death and restarting",
+			"description": "",
+			"category": "393b8a65-e095-46b5-befe-84e690aedd74",
+			"steps": []
+		},
+		{
+			"uuid": "7836acfb-6d51-4d6b-85e1-a58d6bdd5cc1",
+			"title": "Add player squash and stretch on jump",
 			"description": "",
 			"category": "393b8a65-e095-46b5-befe-84e690aedd74",
 			"steps": []
