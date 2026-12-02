@@ -3,9 +3,21 @@
 [ext_resource type="Texture2D" uid="uid://bhsaaebo5l8lq" path="res://assets/spritesheets/characters/player.png" id="1_rp718"]
 [ext_resource type="Script" uid="uid://bpio6gsm65ux3" path="res://scenes/characters/player.gd" id="1_yewv4"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_d6tgn"]
+atlas = ExtResource("1_rp718")
+region = Rect2(0, 128, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3wg1y"]
+atlas = ExtResource("1_rp718")
+region = Rect2(33, 128, 33, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_yewv4"]
 atlas = ExtResource("1_rp718")
 region = Rect2(33, 160, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kmyvj"]
+atlas = ExtResource("1_rp718")
+region = Rect2(33, 192, 33, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_76oj4"]
 atlas = ExtResource("1_rp718")
@@ -71,10 +83,29 @@ region = Rect2(165, 32, 33, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_d6tgn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3wg1y")
+}],
+"loop": 1,
+"name": &"death",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_yewv4")
 }],
 "loop": 1,
 "name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kmyvj")
+}],
+"loop": 1,
+"name": &"grab",
 "speed": 5.0
 }, {
 "frames": [{
@@ -146,6 +177,69 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_wocps"]
 radius = 8.0
 
+[sub_resource type="Animation" id="Animation_yewv4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_76oj4"]
+resource_name = "death"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 1),
+"transitions": PackedFloat32Array(0.5, 2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -10), Vector2(0, 220)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dyp2m"]
+_data = {
+&"RESET": SubResource("Animation_yewv4"),
+&"death": SubResource("Animation_76oj4")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yewv4"]
+size = Vector2(10, 10)
+
 [node name="Player" type="CharacterBody2D" unique_id=1592954117]
 collision_layer = 2
 script = ExtResource("1_yewv4")
@@ -154,8 +248,7 @@ metadata/_custom_type_script = "uid://bpio6gsm65ux3"
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1783119637]
 unique_name_in_owner = true
 sprite_frames = SubResource("SpriteFrames_k4v7y")
-animation = &"roll"
-frame_progress = 0.25801694
+animation = &"run"
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=1413444537]
 position = Vector2(0, 8)
@@ -167,4 +260,17 @@ process_callback = 0
 wait_time = 0.12
 one_shot = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1913290892]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_dyp2m")
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=1064959008]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=11322285]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_yewv4")
+
 [connection signal="timeout" from="CoyoteTimer" to="." method="_on_coyote_timer_timeout"]
+[connection signal="body_entered" from="HurtBox" to="." method="_on_hurt_box_body_entered"]

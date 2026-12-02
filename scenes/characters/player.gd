@@ -1,6 +1,8 @@
 class_name Player2D
 extends CharacterBody2D
 
+signal died
+
 const SPEED: float = 120.0
 const ROLL_SPEED: float = 250.0
 const JUMP_FORCE: float = -300.0
@@ -12,13 +14,31 @@ var has_jumped: bool = false
 var can_jump: bool = false
 var is_rolling: bool = false
 
+var is_dead: bool = false
+
 @onready var sprite: AnimatedSprite2D = %Sprite
 @onready var coyote_timer: Timer = %CoyoteTimer
+@onready var animation_player: AnimationPlayer = %AnimationPlayer
 
 
 func _physics_process(delta: float) -> void:
 	_handle_motion(delta)
 	_handle_animation()
+
+
+func kill() -> void:
+	if is_dead:
+		return
+
+	is_dead = true
+
+	sprite.play(&"death")
+	sprite.z_index = 1
+	animation_player.play(&"death")
+
+	set_physics_process(false)
+
+	died.emit()
 
 
 func _handle_motion(delta: float) -> void:
@@ -81,3 +101,7 @@ func _handle_animation() -> void:
 
 func _on_coyote_timer_timeout() -> void:
 	can_jump = false
+
+
+func _on_hurt_box_body_entered(_body: Node2D) -> void:
+	kill()

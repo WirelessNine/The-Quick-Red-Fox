@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bhyb0yehf6vks"]
+
+[ext_resource type="Shader" uid="uid://d3ut57kgvqt8" path="res://resources/materials/transition.gdshader" id="1_sefl6"]
+
+[resource]
+shader = ExtResource("1_sefl6")
+shader_parameter/AspectRatio = 2.0
+shader_parameter/Diamonds = 20.0
+shader_parameter/pixel_size = 0.05
+shader_parameter/height = -1.0
+shader_parameter/disable_pixel = false

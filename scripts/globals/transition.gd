@@ -1,10 +1,12 @@
-extends ColorRect
+extends CanvasLayer
 
 signal transition_finished
 
-const TIME: float = 0.4
+const TIME: float = 0.6
 
 var tween: Tween
+
+@onready var rect: ColorRect = %Rect
 
 
 func _ready() -> void:
@@ -12,19 +14,23 @@ func _ready() -> void:
 
 
 func set_state(on: bool) -> void:
+	var shader_material := rect.material as ShaderMaterial
+
 	if on:
-		color = Color(0.0, 0.0, 0.0, 1.0)
+		shader_material.set_shader_parameter(&"height", 1.0)
 	else:
-		color = Color(0.0, 0.0, 0.0, 0.0)
+		shader_material.set_shader_parameter(&"height", -1.0)
 
 
 func fade_in() -> void:
 	if is_instance_valid(tween) and tween.is_running():
 		tween.kill()
 
+	var shader_material := rect.material as ShaderMaterial
+
 	tween = create_tween()
 
-	tween.tween_property(self, ^"color", Color(0.0, 0.0, 0.0, 1.0), TIME)
+	tween.tween_property(shader_material, ^"shader_parameter/height", 1.0, TIME)
 
 	await tween.finished
 
@@ -35,9 +41,11 @@ func fade_out() -> void:
 	if is_instance_valid(tween) and tween.is_running():
 		tween.kill()
 
+	var shader_material := rect.material as ShaderMaterial
+
 	tween = create_tween()
 
-	tween.tween_property(self, ^"color", Color(0.0, 0.0, 0.0, 0.0), TIME)
+	tween.tween_property(shader_material, ^"shader_parameter/height", -1.0, TIME)
 
 	await tween.finished
 
