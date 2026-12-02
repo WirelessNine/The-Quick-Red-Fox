@@ -14,8 +14,6 @@
 				"5a37d1d0-5a26-4cb7-bee6-b8841e3a7a3d",
 				"c30351c0-7fd8-402b-97c2-cbea2df3a593",
 				"761e67f8-64e4-4592-92db-63e726ad0595",
-				"eab281b8-5405-429c-9b31-8d7fd9e83158",
-				"83fcde1e-9852-42aa-a73c-9b6766fbef60",
 				"4fba187b-4027-4d0b-b8fd-b8d2a66cb069",
 				"9acbf319-d96b-4c49-9195-c39c81d9f923"
 			]
@@ -29,6 +27,7 @@
 			"uuid": "f129b0b6-40ba-4d8c-a119-054db6458cc4",
 			"title": "Done",
 			"tasks": [
+				"eab281b8-5405-429c-9b31-8d7fd9e83158",
 				"7836acfb-6d51-4d6b-85e1-a58d6bdd5cc1",
 				"d5905d42-d853-4d60-a155-b1c808a3f764",
 				"1691e74b-78a4-4654-97cf-867a11d0424c",
@@ -102,13 +101,6 @@
 		{
 			"uuid": "7f13d845-be79-4581-b5e4-f5e06a149d0c",
 			"title": "Add parallax background",
-			"description": "",
-			"category": "393b8a65-e095-46b5-befe-84e690aedd74",
-			"steps": []
-		},
-		{
-			"uuid": "83fcde1e-9852-42aa-a73c-9b6766fbef60",
-			"title": "Add player death",
 			"description": "",
 			"category": "393b8a65-e095-46b5-befe-84e690aedd74",
 			"steps": []

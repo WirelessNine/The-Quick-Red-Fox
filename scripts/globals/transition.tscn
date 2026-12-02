@@ -4,6 +4,7 @@
 [ext_resource type="Material" uid="uid://bhyb0yehf6vks" path="res://resources/materials/transition_material.tres" id="1_mnuuj"]
 
 [node name="Transition" type="CanvasLayer" unique_id=1091895921]
+layer = 2
 script = ExtResource("1_7x2nv")
 
 [node name="Rect" type="ColorRect" parent="." unique_id=1409822812]

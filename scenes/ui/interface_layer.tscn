@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://dneb68jek0do7"]
+
+[ext_resource type="Theme" uid="uid://dks52fsv3f182" path="res://resources/theme/default.tres" id="1_1t3np"]
+[ext_resource type="Script" uid="uid://ftpxj11gkiou" path="res://scenes/ui/interface_layer.gd" id="1_yvyxx"]
+[ext_resource type="Texture2D" uid="uid://b65vnf3m8480q" path="res://assets/spritesheets/items/cherry.png" id="2_b2xcj"]
+[ext_resource type="Texture2D" uid="uid://dq8c6cxyxv77l" path="res://assets/spritesheets/items/gem.png" id="3_qfdhy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dsodg"]
+atlas = ExtResource("2_b2xcj")
+region = Rect2(44, 2, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b2xcj"]
+atlas = ExtResource("3_qfdhy")
+region = Rect2(30, -2, 16, 16)
+
+[node name="InterfaceLayer" type="CanvasLayer" unique_id=1631834824]
+script = ExtResource("1_yvyxx")
+
+[node name="InterfaceMargin" type="MarginContainer" parent="." unique_id=28701012]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_1t3np")
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="InterfaceMargin" unique_id=1747293085]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_type_variation = &"v_box_inner"
+
+[node name="CherriesPanel" type="PanelContainer" parent="InterfaceMargin/VBoxContainer" unique_id=107336782]
+layout_mode = 2
+
+[node name="CherriesHBox" type="HBoxContainer" parent="InterfaceMargin/VBoxContainer/CherriesPanel" unique_id=1627971660]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="InterfaceMargin/VBoxContainer/CherriesPanel/CherriesHBox" unique_id=897454188]
+layout_mode = 2
+texture = SubResource("AtlasTexture_dsodg")
+
+[node name="CherriesAmount" type="Label" parent="InterfaceMargin/VBoxContainer/CherriesPanel/CherriesHBox" unique_id=1003129197]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+
+[node name="GemsPanel" type="PanelContainer" parent="InterfaceMargin/VBoxContainer" unique_id=1775043031]
+layout_mode = 2
+
+[node name="GemsHBox" type="HBoxContainer" parent="InterfaceMargin/VBoxContainer/GemsPanel" unique_id=216764901]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="InterfaceMargin/VBoxContainer/GemsPanel/GemsHBox" unique_id=111405395]
+layout_mode = 2
+texture = SubResource("AtlasTexture_b2xcj")
+
+[node name="GemsAmount" type="Label" parent="InterfaceMargin/VBoxContainer/GemsPanel/GemsHBox" unique_id=2027128932]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"

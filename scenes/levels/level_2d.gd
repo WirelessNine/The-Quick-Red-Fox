@@ -19,3 +19,5 @@ func _on_player_died() -> void:
 	await Transition.transition_finished
 
 	get_tree().reload_current_scene()
+
+	Globals.reset_values()

@@ -22,6 +22,7 @@ buses/default_bus_layout="uid://bpxdo7k1j10lw"
 [autoload]
 
 Transition="*uid://bgwwfokimvr20"
+Globals="*uid://b1a778vank73v"
 
 [debug]
 
