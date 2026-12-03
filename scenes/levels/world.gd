@@ -1,4 +1,3 @@
-class_name Level2D
 extends Node2D
 
 @export var camera: Camera2D

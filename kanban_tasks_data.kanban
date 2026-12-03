@@ -11,8 +11,7 @@
 			"uuid": "5a72984b-2735-4d4a-8972-a0cdffddcc67",
 			"title": "Todo",
 			"tasks": [
-				"761e67f8-64e4-4592-92db-63e726ad0595",
-				"4fba187b-4027-4d0b-b8fd-b8d2a66cb069"
+				"761e67f8-64e4-4592-92db-63e726ad0595"
 			]
 		},
 		{
@@ -24,6 +23,7 @@
 			"uuid": "f129b0b6-40ba-4d8c-a119-054db6458cc4",
 			"title": "Done",
 			"tasks": [
+				"4fba187b-4027-4d0b-b8fd-b8d2a66cb069",
 				"7e2869dd-e4c4-4bfb-bf69-b7513cc4f313",
 				"9acbf319-d96b-4c49-9195-c39c81d9f923",
 				"c30351c0-7fd8-402b-97c2-cbea2df3a593",
@@ -100,7 +100,7 @@
 		},
 		{
 			"uuid": "4fba187b-4027-4d0b-b8fd-b8d2a66cb069",
-			"title": "Add more levels",
+			"title": "Finish the level",
 			"description": "",
 			"category": "393b8a65-e095-46b5-befe-84e690aedd74",
 			"steps": []
