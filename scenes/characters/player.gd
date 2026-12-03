@@ -27,6 +27,7 @@ var current_state: State
 
 var has_jumped: bool = false
 var can_jump: bool = true
+var keep_roll_speed: bool = false
 
 @onready var sprite: AnimatedSprite2D = %Sprite
 @onready var coyote_timer: Timer = %CoyoteTimer
@@ -38,8 +39,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	_state_process(delta)
-	_handle_animation()
+	_process_state(delta)
+	_animate_state()
 
 
 func kill() -> void:
@@ -52,21 +53,39 @@ func kill() -> void:
 	died.emit()
 
 
-func apply_gravity(amount: float, delta: float) -> void:
-	velocity.y += amount * delta
-
-
-func apply_movement(amount: float) -> void:
-	velocity.x = axis_direction * amount
-
-
 func change_state(new_state: State) -> void:
 	if current_state == new_state:
 		return
 
 	current_state = new_state
 
-	_state_setup()
+	_enter_state()
+
+
+func start_coyote_time() -> void:
+	if has_jumped:
+		return
+
+	coyote_timer.start()
+
+
+func stop_coyote_time() -> void:
+	if has_jumped:
+		return
+
+	coyote_timer.stop()
+
+
+func apply_jump_force() -> void:
+	velocity.y = JUMP_FORCE
+
+
+func apply_gravity(amount: float, delta: float) -> void:
+	velocity.y += amount * delta
+
+
+func apply_movement(amount: float) -> void:
+	velocity.x = axis_direction * amount
 
 
 func can_wall_grip() -> bool:
@@ -81,29 +100,43 @@ func can_wall_grip() -> bool:
 	return true
 
 
-func _state_setup() -> void:
+func is_moving() -> bool:
+	return not velocity.x == 0.0
+
+
+func _enter_state() -> void:
 	match current_state:
 		State.IDLE, State.RUN:
-			coyote_timer.stop()
 			has_jumped = false
 			can_jump = true
+			keep_roll_speed = false
+
+			stop_coyote_time()
 
 		State.JUMP:
-			velocity.y = JUMP_FORCE
 			has_jumped = true
 			can_jump = false
 
+			apply_jump_force()
+
 		State.FALL:
-			if not has_jumped:
-				coyote_timer.start()
+			start_coyote_time()
+
+		State.ROLL:
+			keep_roll_speed = false
+
+		State.GRAB:
+			can_jump = true
+			has_jumped = false
 
 		State.DEAD:
-			sprite.play(&"death")
 			sprite.z_index = 1
+
+			sprite.play(&"death")
 			animation_player.play(&"death")
 
 
-func _state_process(delta: float) -> void:
+func _process_state(delta: float) -> void:
 	axis_direction = Input.get_axis(&"left", &"right")
 
 	match current_state:
@@ -114,7 +147,7 @@ func _state_process(delta: float) -> void:
 				change_state(State.FALL)
 			elif Input.is_action_pressed(&"jump") and can_jump:
 				change_state(State.JUMP)
-			elif Input.is_action_just_pressed(&"roll") and current_state == State.RUN:
+			elif Input.is_action_just_pressed(&"roll") and is_moving():
 				change_state(State.ROLL)
 			else:
 				if axis_direction == 0.0:
@@ -123,7 +156,7 @@ func _state_process(delta: float) -> void:
 					change_state(State.RUN)
 
 		State.JUMP:
-			apply_movement(SPEED)
+			apply_movement(SPEED if not keep_roll_speed else ROLL_SPEED)
 			apply_gravity(GRAVITY, delta)
 
 			if Input.is_action_just_released(&"jump"):
@@ -133,7 +166,7 @@ func _state_process(delta: float) -> void:
 				change_state(State.FALL)
 
 		State.FALL:
-			apply_movement(SPEED)
+			apply_movement(SPEED if not keep_roll_speed else ROLL_SPEED)
 			apply_gravity(FALL_GRAVITY, delta)
 
 			if is_on_floor():
@@ -147,12 +180,14 @@ func _state_process(delta: float) -> void:
 			apply_movement(ROLL_SPEED)
 			apply_gravity(GRAVITY, delta)
 
-			if velocity.x == 0.0 or axis_direction == 0.0:
+			if is_on_wall() or not is_moving():
 				change_state(State.IDLE)
-			elif not is_on_floor():
-				change_state(State.FALL)
 			elif Input.is_action_pressed(&"jump") and can_jump:
+				keep_roll_speed = true
 				change_state(State.JUMP)
+			elif not is_on_floor() and velocity.y > 0.0:
+				keep_roll_speed = true
+				change_state(State.FALL)
 
 		State.GRAB:
 			apply_movement(SPEED)
@@ -168,7 +203,7 @@ func _state_process(delta: float) -> void:
 	move_and_slide()
 
 
-func _handle_animation() -> void:
+func _animate_state() -> void:
 	if velocity.x < 0:
 		look_dir = -1.0
 	elif velocity.x > 0:
